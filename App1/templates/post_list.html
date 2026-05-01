@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>All posts</h1>
+    <ul class="list-group">
+        {% for post in posts %}
+        <li class="list-group-item">
+            <style>
+                button{
+                    height:25px;
+                    width:400px;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center; 
+                    border:none;
+                    border-radius:10px;
+                    background:#88E788;
+                }
+            </style>
+            <button    ><a href="{% url 'post_detail' post.pk %}">{{post.title}}</a>
+            </button>
+        </li>
+        {%empty%}
+        <li class="list-group-item">No post available</li>
+        {%endfor%}
+    </ul>
+{% endblock content %}
+
+
+
+
+
